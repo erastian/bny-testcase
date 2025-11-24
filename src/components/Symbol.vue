@@ -10,8 +10,8 @@ const props = defineProps<{
 
 const symbolRef = ref<HTMLElement | null>(null);
 
-const getSymbolLink = (id: string): string => {
-  const symbol = symbols.find(s => s.id === id);
+const getSymbolLink = (symId: string): string => {
+  const symbol = symbols.find(s => s.id === symId);
   return symbol ? symbol.link : '';
 };
 
