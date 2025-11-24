@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+:root {
+  --font-montserrat: "Montserrat";
+  --background: #696969;
+  --foreground: #fff;
+}
+
+*,
+::after,
+::before,
+::backdrop,
+
+* {
+  @apply border-border;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-background text-foreground overscroll-none;
+
+  font-family: var(--font-montserrat), sans-serif;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /*color: rgb(0, 148, 140);*/
+}
+
+
+
+
+body {
+  background-color: var(--background);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100svh;
+}
