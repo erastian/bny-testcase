@@ -12,7 +12,7 @@ const VISIBLE_SYMBOLS = 4;
 const BASE_LENGTH = 12 + 2;
 const DUPLICATION = 6;
 
-const reelRefs = ref<HTMLElement[]>([]);
+const reelRefs = ref<(HTMLElement | null)[]>([]);
 const spinCount = ref(0);
 const triggerWinFrame = inject<() => void>('triggerWinFrame');
 
@@ -20,7 +20,7 @@ const triggerWinFrame = inject<() => void>('triggerWinFrame');
 const generateReel = (): string[] => {
   const baseSymbols: string[] = Array.from({ length: 12 }, () => {
     const r = Math.floor(Math.random() * symbols.length);
-    return symbols[r].id;
+    return symbols[r]?.id ?? '';
   });
 
   const insertPos = Math.floor(Math.random() * (baseSymbols.length + 1));
@@ -169,7 +169,7 @@ defineExpose({ spin, reels, reelRefs });
       v-for="(reel, idx) in reels"
       :key="idx"
     >
-      <div class="symbols-container" :ref="el => (reelRefs[idx] = el!)">
+      <div class="symbols-container" :ref="el => (reelRefs[idx] = el as HTMLElement | null)">
         <Symbol v-for="(symbol, i) in reel" :key="i" :sym-id="symbol"
                 :win="spinCount >=3 ? visibleWins[idx]?.includes(i) : false"/>
       </div>
