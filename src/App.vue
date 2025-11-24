@@ -42,7 +42,7 @@ provide('hideWinFrame', hideWinFrame);
   left: 50%;
   transform: translate(-50%, -50%);
   width: 415px;
-  height: 910px;
+  height: 100svh;
   max-height: 910px;
   min-height: 667px;
   min-width: 405px;
