@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import gsap from 'gsap';
+import charImage from '@/assets/images/character.png';
 
 const props = defineProps<{
   container: HTMLElement | null
@@ -82,7 +83,7 @@ onUnmounted(() => {
 <template>
   <div class="background">
     <div class="background-layer character" ref="characterRef">
-      <img src="@/assets/images/character.png" alt="character"/>
+      <img :src="charImage" alt="character"/>
     </div>
     <div class="background-layer effect" ref="effectRef">
       <div></div>
