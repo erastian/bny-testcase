@@ -131,6 +131,7 @@ onMounted(() => {
   align-items: center;
   background-color: rgba(3, 84, 255, 0.6);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 
   .logo {
     padding-bottom: 14px;

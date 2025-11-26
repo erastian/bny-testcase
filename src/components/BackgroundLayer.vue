@@ -120,16 +120,18 @@ onUnmounted(() => {
     position: absolute;
     z-index: 10;
     left: 0;
+    top: 0;
     width: 100%;
-    display: flex;
-    justify-content: center;
+    will-change: transform;
 
     img {
-      position: relative;
+      position: absolute;
+      left: 4%;
       object-fit: cover;
       height: 695px;
       object-position: center;
-      transform: translateY(10%) translateX(40px);
+      will-change: transform;
+      transform: translate(-50%, -50%) translate3d(40px, 10%, 0);
     }
   }
 
