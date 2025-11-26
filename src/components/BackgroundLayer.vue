@@ -40,25 +40,16 @@ const handleParallax = (e: MouseEvent) => {
 onMounted(() => {
   nextTick(() => {
     props.container?.addEventListener('mousemove', handleParallax);
+    const effectElement = effectRef.value?.querySelector('div');
+    const img = characterRef.value?.querySelector('img');
 
-    if (effectRef.value) {
-      const effectElement = effectRef.value?.querySelector('div');
-      gsap.set(effectElement, { opacity: .6 })
-      gsap.to(effectElement, {
-        opacity: 1,
-        scale: 1.6,
-        duration: 2,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-      })
-    }
+    if (!img || !effectElement) return;
 
-    if (characterRef.value) {
-      const img = characterRef.value.querySelector('img');
+
+    const startAnimation = () => {
       const rect = props.container?.getBoundingClientRect();
 
-      if (!rect || !img) return;
+      if (!rect) return;
 
       const centerY = rect.height / 2;
       const offsetY = centerY - img.height / 2;
@@ -70,6 +61,21 @@ onMounted(() => {
         yoyo: true,
         repeat: -1,
       })
+
+      gsap.set(effectElement, { opacity: .6 })
+      gsap.to(effectElement, {
+        opacity: 1,
+        scale: 1.6,
+        duration: 2,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      })
+    }
+    if (img.complete) {
+      startAnimation();
+    } else {
+      img.onload = startAnimation;
     }
   })
 })
@@ -127,7 +133,8 @@ onUnmounted(() => {
 
     img {
       position: absolute;
-      left: 4%;
+      left: 50%;
+      top: -4%;
       object-fit: cover;
       height: 695px;
       object-position: center;
