@@ -58,10 +58,10 @@ onMounted(() => {
       const img = characterRef.value.querySelector('img');
       const rect = props.container?.getBoundingClientRect();
 
-      if (!rect) return;
+      if (!rect || !img) return;
 
       const centerY = rect.height / 2;
-      const offsetY = centerY - 390;
+      const offsetY = centerY - img.height / 2;
       gsap.set(img, { y: offsetY })
       gsap.to(img, {
         y: offsetY + 10,
